@@ -1,0 +1,40 @@
+# MiraTTS Training Configuration - Example with WandB Logging Enabled
+
+# Dataset configuration
+dataset:
+  type: "ljspeech"
+  path: "/home/fred/Projetos/DATASETS/LJSpeech-1.1/"
+  num_samples: 20
+
+# Training configuration
+training:
+  max_steps: 60
+  learning_rate: 2.0e-4
+  batch_size: 2
+  gradient_accumulation_steps: 1
+  warmup_steps: 10
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+
+# Model configuration
+model:
+  pretrained_model: "YatharthS/MiraTTS"
+  output_dir: "outputs_wandb"
+  save_steps: 50
+  logging_steps: 10
+
+# Logging configuration - WandB ENABLED
+logging:
+  use_wandb: true  # Enable Weights & Biases logging
+  wandb_project: "miratts-finetuning"
+  wandb_run_name: "ljspeech-experiment-1"  # Custom run name
+  wandb_entity: null  # Set to your wandb username/team if needed
+  wandb_api_key: null  # Or set WANDB_API_KEY environment variable
+  use_tensorboard: false
+  tensorboard_log_dir: "runs"
+
+# HuggingFace Hub configuration
+hub:
+  push_to_hub: false
+  repo_name: null
+  token: null

@@ -1,0 +1,28 @@
+# Exemplo de arquivo metadata para datasets customizados
+# Formato: filepath|text
+#
+# - filepath: caminho para o arquivo de áudio (absoluto ou relativo ao diretório do dataset)
+# - text: transcrição do áudio
+#
+# Linhas começando com # são ignoradas (comentários)
+# Linhas vazias também são ignoradas
+
+# Exemplo 1: Caminhos relativos (relativo ao diretório do dataset)
+wavs/audio001.wav|Esta é a primeira frase de exemplo.
+wavs/audio002.wav|Esta é a segunda frase de exemplo.
+wavs/audio003.wav|Mais uma frase para treinar o modelo.
+
+# Exemplo 2: Caminhos absolutos
+/home/user/dataset/audio/sample1.wav|Olá, mundo!
+/home/user/dataset/audio/sample2.wav|Este é um teste de TTS.
+
+# Exemplo 3: Frases em português
+audio/pt/frase01.wav|O treinamento está funcionando corretamente.
+audio/pt/frase02.wav|A qualidade do áudio é muito importante.
+audio/pt/frase03.wav|Certifique-se de usar áudios com boa qualidade.
+
+# Notas importantes:
+# - Use apenas um separador | por linha
+# - Certifique-se de que os arquivos de áudio existem
+# - Recomenda-se áudio em 16kHz, mono, WAV
+# - Evite textos muito longos (> 20 segundos de áudio)
